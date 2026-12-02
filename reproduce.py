@@ -1,4 +1,4 @@
-"""Recompute the six frozen-pool comparisons and unified Qwen P0 costs."""
+"""Recompute the frozen-pool comparisons and unified Qwen P0 costs."""
 import csv
 from collections import Counter, defaultdict
 from fractions import Fraction
@@ -37,7 +37,7 @@ def main():
         groups[group].append(row)
     assert len(seen) == 600
     flips = Counter()
-    print("model / dataset / tier | n | B1 / public / PC | up / down | exact p (PC vs public)")
+    print("model / dataset / tier | B1 | public | PC | PC - public (pp) | exact p")
     for group, runs in sorted(groups.items()):
         per_task = Counter()
         totals = Counter()
@@ -48,9 +48,11 @@ def main():
             totals.update(dict(b1=base, public=public, pc=pc,
                                up=int(pc > public), down=int(pc < public)))
         flips.update(totals)
-        print(" / ".join(group), len(runs), totals["b1"], totals["public"],
-              totals["pc"], totals["up"], totals["down"],
-              float(paired_p(per_task.values())), sep=" | ")
+        n = len(runs)
+        rates = [f"{100 * totals[arm] / n:.1f}%" for arm in ("b1", "public", "pc")]
+        delta = 100 * (totals["pc"] - totals["public"]) / n
+        print(" / ".join(group), *rates, f"{delta:.2f}",
+              f"{float(paired_p(per_task.values())):.3f}", sep=" | ")
     assert (flips["up"], flips["down"]) == (6, 0)
     for row in rows(DATA / "qwen_p0" / "all_attempt_costs.csv"):
         b1, p0 = float(row["b1_usd"]), float(row["p0_usd"])

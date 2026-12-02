@@ -8,18 +8,20 @@ python reproduce.py
 
 ## Same-pool replay
 
-Each of the 600 rows in `data/replay.csv` corresponds to one model, dataset, public-test tier, task and repeat. B1 uses a separate generation trajectory. Public and PC use the same SATA-generated pool. The public rule takes the earliest valid, non-infrastructure candidate with the highest public score. An empty choice is scored as unsuccessful. Correctness flags are frozen hidden-test outcomes. Only the within-pool PC versus public contrast isolates the selection change.
+The table reports the percentage of runs that passed hidden tests. B1 uses an independently generated pool. The public-score rule and PC-Rerank select from the same SATA pool, so their paired difference measures the contribution of reranking with generation held fixed.
 
-| Model | Dataset | Tier | Runs | B1 | Public | PC |
-|---|---|---|---:|---:|---:|---:|
-| DeepSeek-Flash | LCB | S1 | 126 | 84 | 88 | 91 |
-| DeepSeek-Flash | LCB | S_all | 126 | 89 | 91 | 91 |
-| Qwen3.8-Flash | LCB | S_all | 126 | 71 | 77 | 78 |
-| DeepSeek-Flash | CC | S1 | 74 | 18 | 11 | 12 |
-| DeepSeek-Flash | CC | S_all | 74 | 12 | 14 | 14 |
-| Qwen3.8-Flash | CC | S_all | 74 | 9 | 9 | 10 |
+| Model | Dataset | Public tests | B1 | Public score | PC-Rerank | PC − public (pp) | Exact p |
+|---|---|---|---:|---:|---:|---:|---:|
+| DeepSeek-Flash | LiveCodeBench | Single | 66.7% | 69.8% | 72.2% | +2.38 | 0.250 |
+| DeepSeek-Flash | LiveCodeBench | Full | 70.6% | 72.2% | 72.2% | 0.00 | 1.000 |
+| Qwen3.8-Flash | LiveCodeBench | Full | 56.3% | 61.1% | 61.9% | +0.79 | 1.000 |
+| DeepSeek-Flash | CodeContests | Single | 24.3% | 14.9% | 16.2% | +1.35 | 1.000 |
+| DeepSeek-Flash | CodeContests | Full | 16.2% | 18.9% | 18.9% | 0.00 | 1.000 |
+| Qwen3.8-Flash | CodeContests | Full | 12.2% | 12.2% | 13.5% | +1.35 | 1.000 |
 
-LCB is LiveCodeBench and CC is CodeContests. S1 exposes one public execution test to selection. S_all uses the full public suite. Qwen rows use the revised P0 protocol. The script computes exact two-sided sign-flip tests after combining repeats within tasks.
+Differences use unrounded rates. The two-sided exact sign-flip test pairs PC-Rerank with public-score selection and groups repeats by task. The largest observed gain from reranking was on LiveCodeBench with a single public test. On CodeContests in that setting, reranking improved selection within the SATA pool, while end-to-end success remained below B1.
+
+The public-score rule picks the earliest valid candidate with the highest public score after excluding infrastructure failures. Runs with no selection count as unsuccessful. Qwen results use the revised P0 protocol. Run-level outcomes, task identifiers, and repeats are available in `data/replay.csv` for checking denominators and reproducing the paired comparisons.
 
 ## Costs and additional experiments
 
