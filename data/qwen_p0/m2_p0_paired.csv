@@ -1,0 +1,3 @@
+dataset,comparison,delta_pp,ci_lo_pp,ci_hi_pp,p_signflip,n_tasks
+LCB,SATA_PC_Rerank vs B1_BoN_Public,5.56,0.0,11.11,0.0923,63
+CC,SATA_PC_Rerank vs B1_BoN_Public,1.35,-4.05,8.11,1.0,37

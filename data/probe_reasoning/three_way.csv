@@ -1,0 +1,7 @@
+group,variant,n_jobs,n_probes,distinguishable,dist_rate,weighted_rate,invalid,invalid_rate,abstain_rate,correct_jobs
+hard,disabled,27,67,11,0.1642,0.1493,2,0.0299,0.0149,4
+hard,think4k,27,70,21,0.3,0.3,49,0.7,0.0,9
+hard,think8k,27,70,25,0.3571,0.3571,45,0.6429,0.0,12
+control,disabled,20,45,8,0.1778,0.0889,0,0.0,0.0889,20
+control,think4k,20,45,5,0.1111,0.1111,40,0.8889,0.0,20
+control,think8k,20,45,7,0.1556,0.1333,38,0.8444,0.0222,20

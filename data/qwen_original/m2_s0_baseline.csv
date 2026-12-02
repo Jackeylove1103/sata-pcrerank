@@ -1,0 +1,4 @@
+comparison,delta_pp,ci_lo_pp,ci_hi_pp,p_signflip,n_tasks
+PC_Rerank_JSON_think8k_S0 vs B1_S0,19.84,12.7,27.78,0.0,63
+CodeT_Uniform_think8k_S0 vs B1_S0,22.22,14.29,30.16,0.0,63
+PC_Rerank_JSON_think8k_S0 vs CodeT_Uniform_think8k_S0,-2.38,-5.56,0.79,0.375,63

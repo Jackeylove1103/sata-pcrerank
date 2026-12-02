@@ -1,0 +1,4 @@
+A,B,n,delta_pp,ci_low,ci_high,p_bootstrap,p_signflip,A_better,B_better
+PC_JSON_S0,B1_S0,148,-2.03,-6.76,2.03,0.35,0.5488,4,7
+PC_JSON_S0,CodeT_S0,148,-2.03,-6.76,2.03,0.35,0.5488,4,7
+CodeT_S0,B1_S0,148,0.0,0.0,0.0,1.0,1.0,0,0

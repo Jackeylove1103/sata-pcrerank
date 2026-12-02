@@ -1,0 +1,9 @@
+tier,method,pass_at_1,oracle,sel_gap,cov_gap,verify_usd_per_run,gen_usd_per_run,total_usd_per_run
+S0,B1_BoN_Public,0.627,0.7698,0.1429,0.2302,0.0,0.0,0.0
+S0,PC_Rerank_Uniform_think8k,0.6825,0.7698,0.0873,0.2302,0.0258,0.0219,0.0477
+S0,CodeT_Uniform_think8k,0.6984,0.7698,0.0714,0.2302,0.0103,0.0219,0.0322
+S0,Sstar_Select_Uniform_think8k,0.6667,0.7698,0.1032,0.2302,0.0258,0.0219,0.0477
+S1,B1_BoN_Public,0.6667,0.7698,0.1032,0.2302,0.0,0.0,0.0
+S1,PC_Rerank_Uniform_think8k,0.7143,0.7698,0.0556,0.2302,0.0237,0.0222,0.0459
+S1,CodeT_Uniform_think8k,0.6746,0.7698,0.0952,0.2302,0.0101,0.0222,0.0323
+S1,Sstar_Select_Uniform_think8k,0.6905,0.7698,0.0794,0.2302,0.021,0.0222,0.0432

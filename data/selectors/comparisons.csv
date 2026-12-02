@@ -1,0 +1,9 @@
+tier,A,B,delta_pp,ci_low,ci_high,p_raw,signflip_p,n_A_better,n_B_better
+S0,CodeT_Uniform_think8k,B1_BoN_Public,7.14,3.17,11.9,0.0,0.0039,9,0
+S0,PC_Rerank_Uniform_think8k,CodeT_Uniform_think8k,-1.59,-4.76,1.59,0.317,0.625,1,3
+S0,Sstar_Select_Uniform_think8k,B1_BoN_Public,3.97,0.79,7.14,0.028,0.0625,5,0
+S0,PC_Rerank_Uniform_think8k,Sstar_Select_Uniform_think8k,1.59,-1.59,4.76,0.313,0.625,3,1
+S1,CodeT_Uniform_think8k,B1_BoN_Public,0.79,-2.38,3.97,0.641,1.0,3,2
+S1,PC_Rerank_Uniform_think8k,CodeT_Uniform_think8k,3.97,0.79,7.14,0.027,0.0625,5,0
+S1,Sstar_Select_Uniform_think8k,B1_BoN_Public,2.38,-0.79,5.56,0.168,0.375,4,1
+S1,PC_Rerank_Uniform_think8k,Sstar_Select_Uniform_think8k,2.38,0.0,5.56,0.079,0.25,3,0

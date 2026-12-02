@@ -1,0 +1,6 @@
+arm,resolved,n,rate,delta_pp,ci_lo_pp,ci_hi_pp,imputed_gen_usd,imputed_gen_usd_per_run,real_verify_usd,wrong_to_right,right_to_wrong
+BoN_Public_SWE,31,75,0.4133,0.0,0.0,0.0,27.9396,0.3725,0.0,0,0
+Agentless_MajVote_SWE,25,75,0.3333,-8.0,-21.33,2.67,27.9396,0.3725,0.0,5,11
+Agentless_ReproVote_SWE,27,75,0.36,-5.33,-20.0,6.67,27.9396,0.3725,0.092031,5,9
+PC_Rerank_Uniform_SWE,33,75,0.44,2.67,0.0,8.0,27.9396,0.3725,0.062732,2,0
+SATA_PC_Rerank_SWE,33,75,0.44,2.67,0.0,8.0,23.8004,0.3173,0.010998,2,0
